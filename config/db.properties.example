@@ -1,0 +1,3 @@
+# EventSphere External SQLite Database Configuration
+db.path=data/eventsphere.db
+db.autoInit=true

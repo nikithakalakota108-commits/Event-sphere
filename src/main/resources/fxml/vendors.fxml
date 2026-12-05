@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.eventsphere.controller.VendorController"
+         tabClosingPolicy="UNAVAILABLE" minWidth="0">
+
+    <!-- Tab 1: Vendor Directory -->
+    <Tab text="Vendor Directory">
+        <VBox spacing="14" style="-fx-padding: 16 0 0 0;" minWidth="0">
+            <!-- Summary Mini-Cards -->
+            <HBox spacing="12" minWidth="0">
+                <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="Total Vendors" styleClass="mini-stat-label"/>
+                    <Label fx:id="statTotalVendors" text="0" styleClass="mini-stat-value"/>
+                </VBox>
+                <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="Available Now" styleClass="mini-stat-label"/>
+                    <Label fx:id="statAvailableVendors" text="0" styleClass="mini-stat-value" style="-fx-text-fill: #15803D;"/>
+                </VBox>
+                <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="Active Assignments" styleClass="mini-stat-label"/>
+                    <Label fx:id="statAssignments" text="0" styleClass="mini-stat-value" style="-fx-text-fill: #6D28D9;"/>
+                </VBox>
+                <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="Contracted Value" styleClass="mini-stat-label"/>
+                    <Label fx:id="statContractValue" text="\$0.00" styleClass="mini-stat-value"/>
+                </VBox>
+            </HBox>
+
+            <HBox styleClass="toolbar-card" spacing="10" alignment="CENTER_LEFT" minWidth="0">
+                <TextField fx:id="searchField" promptText="Search vendors by name, contact, or service..."
+                           HBox.hgrow="ALWAYS" minWidth="150" prefWidth="240"/>
+                <ComboBox fx:id="categoryFilterCombo" minWidth="140" prefWidth="175"/>
+                <Button fx:id="editVendorBtn" text="Edit" styleClass="btn-secondary" minWidth="-Infinity" onAction="#handleEditVendor"/>
+                <Button fx:id="deleteVendorBtn" text="Delete" styleClass="btn-danger" minWidth="-Infinity" onAction="#handleDeleteVendor"/>
+                <Button fx:id="addVendorBtn" text="Add Vendor" styleClass="btn-primary" minWidth="-Infinity" onAction="#handleAddVendor"/>
+            </HBox>
+
+            <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS" minWidth="0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Approved Vendors" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="vendorCountLabel" text="0 vendors" styleClass="muted-text" minWidth="-Infinity"/>
+                </HBox>
+                <TableView fx:id="vendorsTable" VBox.vgrow="ALWAYS" prefHeight="420" minWidth="0">
+                    <columns>
+                        <TableColumn fx:id="vIdCol" text="ID" prefWidth="48" minWidth="42" maxWidth="60"/>
+                        <TableColumn fx:id="vNameCol" text="Vendor Name" prefWidth="195" minWidth="145"/>
+                        <TableColumn fx:id="vCatCol" text="Category" prefWidth="135" minWidth="110"/>
+                        <TableColumn fx:id="vContactCol" text="Contact Info" prefWidth="225" minWidth="165"/>
+                        <TableColumn fx:id="vPriceCol" text="Base Price" prefWidth="95" minWidth="85"/>
+                        <TableColumn fx:id="vAvailCol" text="Availability" prefWidth="110" minWidth="95"/>
+                        <TableColumn fx:id="vDescCol" text="Service Description" prefWidth="240" minWidth="160"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </VBox>
+    </Tab>
+
+    <!-- Tab 2: Event Vendor Assignments -->
+    <Tab text="Event Vendor Assignments">
+        <VBox spacing="14" style="-fx-padding: 16 0 0 0;" minWidth="0">
+            <HBox styleClass="toolbar-card" spacing="10" alignment="CENTER_LEFT" minWidth="0">
+                <Label text="Coordinate vendors across events with automatic schedule-overlap prevention."
+                       styleClass="muted-text" wrapText="true"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="removeAssignBtn" text="Remove Assignment" styleClass="btn-danger" minWidth="-Infinity" onAction="#handleRemoveAssignment"/>
+                <Button fx:id="assignVendorBtn" text="Assign Vendor to Event" styleClass="btn-primary" minWidth="-Infinity" onAction="#handleAssignVendor"/>
+            </HBox>
+
+            <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS" minWidth="0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Assigned Vendors by Event" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="assignCountLabel" text="0 assignments" styleClass="muted-text" minWidth="-Infinity"/>
+                </HBox>
+                <TableView fx:id="assignmentsTable" VBox.vgrow="ALWAYS" prefHeight="460" minWidth="0">
+                    <columns>
+                        <TableColumn fx:id="aEventCol" text="Event" prefWidth="230" minWidth="160"/>
+                        <TableColumn fx:id="aVendorCol" text="Vendor Name" prefWidth="195" minWidth="140"/>
+                        <TableColumn fx:id="aCatCol" text="Category" prefWidth="140" minWidth="110"/>
+                        <TableColumn fx:id="aPriceCol" text="Agreed Price" prefWidth="110" minWidth="90"/>
+                        <TableColumn fx:id="aStatusCol" text="Status" prefWidth="115" minWidth="95"/>
+                        <TableColumn fx:id="aNotesCol" text="Service Notes" prefWidth="235" minWidth="150"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </VBox>
+    </Tab>
+</TabPane>

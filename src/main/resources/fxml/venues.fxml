@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eventsphere.controller.VenueController"
+      spacing="14" minWidth="0">
+
+    <!-- Mini Summary Strip -->
+    <HBox spacing="12" minWidth="0">
+        <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Total Venues" styleClass="mini-stat-label"/>
+            <Label fx:id="statTotalVenues" text="0" styleClass="mini-stat-value"/>
+        </VBox>
+        <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Available Venues" styleClass="mini-stat-label"/>
+            <Label fx:id="statAvailVenues" text="0" styleClass="mini-stat-value" style="-fx-text-fill: #15803D;"/>
+        </VBox>
+        <VBox styleClass="mini-stat-card" spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Total Capacity" styleClass="mini-stat-label"/>
+            <Label fx:id="statTotalCap" text="0" styleClass="mini-stat-value" style="-fx-text-fill: #6D28D9;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Availability Window Checker -->
+    <HBox styleClass="toolbar-card" spacing="10" alignment="CENTER_LEFT" minWidth="0">
+        <Label text="Availability Window:" styleClass="field-label" minWidth="-Infinity"/>
+        <DatePicker fx:id="checkStartDate" prefWidth="130" minWidth="115"/>
+        <TextField fx:id="checkStartTime" promptText="09:00" prefWidth="68" minWidth="60"/>
+        <Label text="to" styleClass="muted-text" minWidth="-Infinity"/>
+        <DatePicker fx:id="checkEndDate" prefWidth="130" minWidth="115"/>
+        <TextField fx:id="checkEndTime" promptText="17:00" prefWidth="68" minWidth="60"/>
+        <Button fx:id="checkAvailBtn" text="Find Available" styleClass="btn-secondary" minWidth="-Infinity" onAction="#handleCheckAvailability"/>
+        <Button text="Show All" styleClass="btn-ghost" minWidth="-Infinity" onAction="#handleReset"/>
+    </HBox>
+
+    <!-- Search & CRUD Toolbar -->
+    <HBox styleClass="toolbar-card" spacing="10" alignment="CENTER_LEFT" minWidth="0">
+        <TextField fx:id="searchField" promptText="Search venues by name or location..."
+                   HBox.hgrow="ALWAYS" minWidth="160" prefWidth="240"/>
+        <ComboBox fx:id="statusFilterCombo" minWidth="120" prefWidth="145"/>
+        <Button fx:id="editVenueBtn" text="Edit" styleClass="btn-secondary" minWidth="-Infinity" onAction="#handleEditVenue"/>
+        <Button fx:id="deleteVenueBtn" text="Delete" styleClass="btn-danger" minWidth="-Infinity" onAction="#handleDeleteVenue"/>
+        <Button fx:id="addVenueBtn" text="Add Venue" styleClass="btn-primary" minWidth="-Infinity" onAction="#handleAddVenue"/>
+    </HBox>
+
+    <!-- Venues Table -->
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS" minWidth="0">
+        <HBox alignment="CENTER_LEFT">
+            <Label fx:id="tableHeaderLabel" text="Registered Venues" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" text="0 venues" styleClass="muted-text" minWidth="-Infinity"/>
+        </HBox>
+        <TableView fx:id="venuesTable" VBox.vgrow="ALWAYS" prefHeight="400" minWidth="0">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="48" minWidth="42" maxWidth="60"/>
+                <TableColumn fx:id="nameCol" text="Venue Name" prefWidth="220" minWidth="150"/>
+                <TableColumn fx:id="locCol" text="Location" prefWidth="220" minWidth="150"/>
+                <TableColumn fx:id="capCol" text="Capacity" prefWidth="85" minWidth="75"/>
+                <TableColumn fx:id="priceCol" text="Price" prefWidth="100" minWidth="85"/>
+                <TableColumn fx:id="statusCol" text="Status" prefWidth="115" minWidth="95"/>
+                <TableColumn fx:id="descCol" text="Description" prefWidth="235" minWidth="150"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </VBox>
+</VBox>
